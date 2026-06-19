@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>iPhone Sentiment Dashboard</title>
+
+  <!-- styles -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Font (optional) -->
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-left">
+      <img src="assets/logo.png" alt="logo" class="logo">
+      <span class="brand">Sentiment Analyzer</span>
+    </div>
+    <button id="darkModeToggle" title="Toggle dark mode">🌙</button>
+  </nav>
+
+  <main class="container">
+    <!-- Input Card -->
+    <section class="card">
+      <h2>Analyze Review</h2>
+      <form id="reviewForm">
+        <textarea id="reviewInput" placeholder="Paste an iPhone review here..." required></textarea>
+        <div class="form-row">
+          <button type="submit" class="btn">Analyze</button>
+          <button type="button" id="clearBtn" class="btn ghost">Clear</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Loading -->
+    <div id="loading" class="hidden">
+      <div class="spinner" aria-hidden="true"></div>
+    </div>
+
+    <!-- Result Card -->
+    <section id="result" class="card hidden">
+      <h2>Result</h2>
+      <p><strong>Review:</strong> <span id="reviewText"></span></p>
+      <p><strong>Sentiment:</strong> <span id="sentimentLabel"></span> <span id="sentimentEmoji"></span></p>
+      <p><strong>Confidence:</strong> <span id="confidence">—</span></p>
+    </section>
+
+    <!-- Small Stats + Charts grid -->
+    <div class="grid">
+      <div class="card stat">
+        <h3>Total Reviews</h3>
+        <p id="reviewCounter">0</p>
+      </div>
+
+      <div class="card chart-card">
+        <h3>Sentiment Pie</h3>
+        <canvas id="pieChart" aria-label="Pie chart"></canvas>
+      </div>
+
+      <div class="card chart-card">
+        <h3>Sentiment Bar</h3>
+        <canvas id="barChart" aria-label="Bar chart"></canvas>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>© 2025 Sentiment Analyzer — simple, small, professional UI</p>
+  </footer>
+
+  <!-- app script -->
+  <script src="script.js"></script>
+</body>
+</html>
